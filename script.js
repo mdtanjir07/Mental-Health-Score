@@ -1,6 +1,6 @@
 "use strict";
 
-const API_URL = "https://mental-health-score-1-t02n.onrender.com/predict";
+const API_URL = "https://mental-health-score-mpjj.onrender.com/";  // Change this to your FastAPI backend URL if needed
 
 /* ---------- Gauge + signal settings (frontend display only) ----------
    The backend does not define a score scale. The 0-10 range and the signal
