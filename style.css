@@ -191,3 +191,25 @@ body.history-open .drawer { transform: none; visibility: visible; }
 .ecg { display: block; width: 100%; height: 64px; overflow: hidden; }
 .ecg-line { fill: none; stroke: var(--ecg); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; opacity: var(--ecg-opacity); filter: drop-shadow(0 0 5px var(--ecg)); animation: ecg-scroll var(--ecg-speed) linear infinite; transition: stroke 0.6s, opacity 0.6s; }
 @keyframes ecg-scroll { to { transform: translateX(-300px); } }
+/* 3D title */
+.hero-split { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.hero-3d { display: flex; justify-content: center; perspective: 900px; animation: float3d 5s ease-in-out infinite; }
+.score-3d {
+  display: flex; flex-direction: column; gap: 4px;
+  font-size: clamp(2rem, 4.2vw, 3.3rem); font-weight: 800; line-height: 1;
+  letter-spacing: -0.02em; text-transform: uppercase; text-align: center;
+  color: #ffffff; -webkit-text-stroke: 1.5px #0e8a8f;
+  transform: rotateX(var(--rx, 16deg)) rotateY(var(--ry, -14deg));
+  transform-style: preserve-3d; transition: transform 0.15s ease-out;
+  text-shadow:
+    1px 1px 0 #11a0a5, 2px 2px 0 #109aa0, 3px 3px 0 #0f949a, 4px 4px 0 #0e8e94,
+    5px 5px 0 #0d888e, 6px 6px 0 #0c6f80, 7px 7px 0 #0b5a78, 8px 8px 0 #0a4a6c,
+    9px 9px 0 #0b3a5c, 10px 10px 0 #0b2540, 14px 20px 26px rgba(11, 37, 64, 0.35);
+}
+@keyframes float3d { 50% { transform: translateY(-8px); } }
+
+@media (max-width: 1000px) {
+  .hero-split { grid-template-columns: 1fr; }
+  .hero-3d { justify-content: flex-start; margin-top: 10px; }
+  .score-3d { text-align: left; }
+}

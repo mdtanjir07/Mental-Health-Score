@@ -536,3 +536,10 @@ historyClear.addEventListener("click", () => {
 
 renderHistory();
 updateCardProgress();
+const score3d = document.getElementById("score3d");
+document.addEventListener("mousemove", (e) => {
+  const x = e.clientX / window.innerWidth - 0.5;
+  const y = e.clientY / window.innerHeight - 0.5;
+  score3d.style.setProperty("--ry", `${-14 + x * 16}deg`);
+  score3d.style.setProperty("--rx", `${16 - y * 12}deg`);
+});
